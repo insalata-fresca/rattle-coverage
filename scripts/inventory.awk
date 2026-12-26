@@ -6,6 +6,7 @@ function emit(kind,value) { print id,dir FILENAME,line,kind,value }
     raw=$0
     gsub(/"([^"\\]|\\.)*"/, "\"\"", raw)
     sub(/\/\/.*/, "", raw)
+    gsub(/[ \t]+/," ",raw)
     check=raw
     gsub(/""/, "", check)
     sub(/^[ \t]+/, "", raw)
@@ -29,7 +30,6 @@ function emit(kind,value) { print id,dir FILENAME,line,kind,value }
         }
         closed=sub(/\}$/,"",raw)
         if (raw ~ /[{}"]/) fail("unsupported contract")
-        gsub(/[ \t]+/," ",raw)
         sub(/^ /,"",raw)
         sub(/ $/,"",raw)
         if (raw!="") value=value (value!="" ? " " : "") raw
